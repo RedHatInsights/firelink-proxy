@@ -1,5 +1,5 @@
 # Build stage - compile Caddy from source
-FROM registry.access.redhat.com/hi/go:1.25.10-builder@sha256:1a99d42f555db97455998945faf3c797c1f65ce1b92e4d9952a589446d114d6c AS build
+FROM registry.access.redhat.com/hi/go:1.27.5-builder@sha256:06cf886e77035ea9cb0e0a917f1d38d1028e56fa692a6e896563aa16e805a388 AS build
 
 WORKDIR /workspace
 
@@ -12,7 +12,7 @@ RUN git clone --branch ${CADDY_VERSION} --depth 1 https://github.com/caddyserver
     go build -trimpath -ldflags="-s -w" -o /workspace/caddy-binary
 
 # Runtime stage - distroless, non-root
-FROM registry.access.redhat.com/hi/go:1.25.10@sha256:c6c00ff7004990cc97f040024cbc4778388998f501421341146806039024d552
+FROM registry.access.redhat.com/hi/go:1.27.5@sha256:f7b3333555059fbaa09219283fcd91deffc958d8c249916f7e00c2b309f2c731
 
 WORKDIR /opt/app-root/src
 
